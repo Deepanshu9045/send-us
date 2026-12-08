@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { auth } from "./firebase";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { auth, db } from "./firebase";
 import { sendSms } from "./textbee";
 
 const EMAIL = import.meta.env.VITE_AUTH_EMAIL;
@@ -78,8 +79,19 @@ function SingleSend({ numbers, setNumbers }) {
     try {
       await sendSms([num], msg);
       if (!numbers.includes(num)) setNumbers([...numbers, num]);
-      setStatus({ ok: true, text: `Sent to ${num}. Number saved for bulk sending.` });
       setPhone(""); setMsg(DEFAULT_MESSAGE);
+      let saveError;
+      try {
+        await addDoc(collection(db, "sentMessages"), {
+          phoneNumber: num,
+          date: serverTimestamp(),
+        });
+      } catch (er) {
+        saveError = er.message;
+      }
+      setStatus(saveError
+        ? { ok: false, text: `Sent to ${num}, but saving the number to the database failed: ${saveError}` }
+        : { ok: true, text: `Sent to ${num}. Number saved for bulk sending.` });
     } catch (er) {
       setStatus({ ok: false, text: er.message });
     }
@@ -87,7 +99,7 @@ function SingleSend({ numbers, setNumbers }) {
   };
 
   return (
-    <section className="panel">
+    <section className="panel send-panel">
       <h2>Send a message</h2>
       <form onSubmit={send}>
         <label htmlFor="phone">Mobile number</label>
