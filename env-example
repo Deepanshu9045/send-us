@@ -1,0 +1,13 @@
+# Firebase
+VITE_FIREBASE_API_KEY=AIzaSyB2lkOWOIX2o-ffpap2visAueNkjfvc3Lc
+VITE_FIREBASE_AUTH_DOMAIN=send-us-68373.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=send-us-68373
+VITE_FIREBASE_APP_ID=1:56922746950:web:02266afae817f387021a47
+
+# The user you create in Firebase Console > Authentication > Users
+# (password for that user must be: 12345#sendus)
+VITE_AUTH_EMAIL=rdeepanshu170@gmail.com
+
+# TextBee
+VITE_TEXTBEE_API_KEY=txb_q96pSztypyE9Qin6BSbF3CItL5FU0wOh
+VITE_TEXTBEE_DEVICE_ID=6b141da22f4fdcb0da639c56
